@@ -607,4 +607,20 @@
   }
 
   init();
+
+  // ---------- Test hooks ----------
+  // Exposes the pure parsing/colour functions and the render entry point to
+  // the automated test suite in tests.html. Purely additive: nothing here
+  // changes normal app behaviour, and calling rebuildFromText() directly
+  // (rather than simulating input) never touches localStorage.
+  window.SMP = {
+    parseDefinition: parseDefinition,
+    findUnreachable: findUnreachable,
+    contrastRatio: contrastRatio,
+    relativeLuminance: relativeLuminance,
+    readableTextColor: readableTextColor,
+    rebuildFromText: rebuildFromText,
+    UNREACHABLE_COLOR: UNREACHABLE_COLOR,
+    EXAMPLES: EXAMPLES
+  };
 })();

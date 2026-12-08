@@ -1,0 +1,105 @@
+/* Styling for the automated test results on tests.html only. Reuses the
+   colour variables from style.css so results match the active light/dark
+   theme; no new variables or :root overrides are introduced here. */
+
+.app-under-test-heading {
+  margin: 28px 0 4px;
+  font-size: 1.1rem;
+}
+
+.app-under-test-note {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.app-under-test-note code {
+  font-family: var(--mono);
+  background: var(--accent-light);
+  color: var(--accent);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.test-results-panel {
+  gap: 4px;
+}
+
+.test-summary {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.test-summary-pass {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.test-summary-fail {
+  background: var(--danger-bg);
+  color: var(--danger);
+  border: 1px solid var(--danger-border);
+}
+
+.test-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.test-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  border: 1px solid var(--border);
+}
+
+.test-status {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex: none;
+}
+
+.test-pass {
+  background: var(--panel-bg);
+}
+
+.test-pass .test-status {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.test-fail {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+}
+
+.test-fail .test-status {
+  background: var(--danger);
+  color: var(--panel-bg);
+}
+
+.test-name {
+  color: var(--text);
+}
+
+.test-details {
+  flex-basis: 100%;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
