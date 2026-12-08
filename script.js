@@ -39,7 +39,19 @@
       'loggedOut -> checking : submit\n' +
       'checking -> loggedIn : success\n' +
       'checking -> loggedOut : failure\n' +
-      'loggedIn -> loggedOut : logout\n'
+      'loggedIn -> loggedOut : logout\n',
+    vendingInterrupt:
+      '# Vending machine with door interrupt\n' +
+      '# Opening the door mid-transaction cancels it immediately, no matter\n' +
+      '# how far along the purchase was \u2014 closing the door resets to idle.\n' +
+      'initial: idle\n' +
+      'idle -> hasCoin : insertCoin\n' +
+      'hasCoin -> idle : refund\n' +
+      'hasCoin -> dispensing : selectItem\n' +
+      'dispensing -> idle : done\n' +
+      'hasCoin -> doorOpen : openDoor\n' +
+      'dispensing -> doorOpen : openDoor\n' +
+      'doorOpen -> idle : closeDoor\n'
   };
 
   // ---------- DOM references ----------
